@@ -17,6 +17,8 @@
     <div class="main">
         <!-- 左侧区域, 显示好友列表和会话列表 -->
         <div class="left">
+            <!-- 修改密码按钮 (放在用户名右边, 不要放进 .user 里, 前端靠 .user 的内容判断消息是不是自己发的) -->
+            <button class="change-password">修改密码</button>
             <!-- 当前登录用户的用户名 -->
             <div class="user">
 
@@ -107,6 +109,20 @@
             <div class="ctrl">
                 <button>发送</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- 修改密码对话框, 默认隐藏 -->
+<div class="password-dialog hide" id="password-dialog">
+    <div class="password-box">
+        <h3>修改密码</h3>
+        <input type="password" id="old-password" placeholder="旧密码">
+        <input type="password" id="new-password" placeholder="新密码 (6 到 20 位)">
+        <input type="password" id="confirm-password" placeholder="再次输入新密码">
+        <div class="password-ctrl">
+            <button id="password-cancel">取消</button>
+            <button id="password-submit">确定</button>
         </div>
     </div>
 </div>

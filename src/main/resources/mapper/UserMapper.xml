@@ -9,4 +9,8 @@
     <select id="selectByName" resultType="com.example.java_chatroom.model.User">
         select * from user where username=#{username}
     </select>
+
+    <update id="updatePassword">
+        update user set password=#{password} where userId=#{userId}
+    </update>
 </mapper>

@@ -246,6 +246,7 @@ private ConcurrentHashMap<Integer, WebSocketSession> onlineUsers;
 | POST | /login | 用户登录 | username, password |
 | POST | /register | 用户注册 | username, password |
 | GET | /userInfo | 获取当前用户信息 | HttpSession |
+| POST | /changePassword | 修改密码（需已登录，成功后需重新登录） | oldPassword, newPassword |
 
 ### 好友模块
 
@@ -355,6 +356,7 @@ java -jar target/Java_chatroom-0.0.1-SNAPSHOT.jar
 ## 功能特性
 
 - 用户注册/登录 — 基于 HttpSession 的会话管理，注册防重名
+- 修改密码 — 登录后在聊天页左上角修改，需输入旧密码，新密码 6 到 20 位，修改成功后需重新登录
 - 好友管理 — 添加/删除好友，好友列表查询
 - 单聊/群聊 — WebSocket 实时消息推送，数据库与转发逻辑已支持群聊扩展
 - 在线状态 — ConcurrentHashMap 管理在线用户映射，断线自动清理

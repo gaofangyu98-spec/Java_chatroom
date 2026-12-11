@@ -23,6 +23,9 @@
     height: 100%;
     background-color: rgb(46, 50, 56);
 
+    /* 让修改密码按钮可以定位在左上角区域 */
+    position: relative;
+
     border-top-left-radius: 5px;
     border-bottom-left-radius: 5px;
 }
@@ -274,5 +277,83 @@
 
 .main .right .ctrl button:active {
     background-color: grey;
+    color: white;
+}
+
+/* 修改密码按钮: 在用户名那一行的右边 */
+.main .left .change-password {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid rgb(120, 120, 120);
+    border-radius: 5px;
+    background-color: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.main .left .change-password:hover {
+    background-color: rgb(38, 41, 46);
+}
+
+/* 修改密码对话框: 盖住整个页面 */
+.password-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.4);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.password-dialog.hide {
+    display: none;
+}
+
+.password-dialog .password-box {
+    width: 320px;
+    padding: 20px 30px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.password-dialog .password-box h3 {
+    margin-bottom: 15px;
+}
+
+.password-dialog .password-box input {
+    width: 100%;
+    height: 36px;
+    margin-bottom: 12px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.password-dialog .password-ctrl {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.password-dialog .password-ctrl button {
+    height: 32px;
+    width: 80px;
+    margin-left: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.password-dialog .password-ctrl #password-submit {
+    background-color: rgb(46, 50, 56);
     color: white;
 }

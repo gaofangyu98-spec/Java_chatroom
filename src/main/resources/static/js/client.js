@@ -403,3 +403,73 @@ function createSession(friendId, sessionLi) {
         }
     });
 }
+
+/////////////////////////////////////////////////////
+// 修改密码
+/////////////////////////////////////////////////////
+
+function initChangePassword() {
+    let dialog = document.querySelector('#password-dialog');
+    let oldInput = document.querySelector('#old-password');
+    let newInput = document.querySelector('#new-password');
+    let confirmInput = document.querySelector('#confirm-password');
+
+    // 1. 点击 "修改密码" 按钮, 清空输入框并显示对话框
+    document.querySelector('.left .change-password').onclick = function() {
+        oldInput.value = '';
+        newInput.value = '';
+        confirmInput.value = '';
+        dialog.classList.remove('hide');
+        oldInput.focus();
+    }
+
+    // 2. 点击 "取消", 关闭对话框
+    document.querySelector('#password-cancel').onclick = function() {
+        dialog.classList.add('hide');
+    }
+
+    // 3. 点击 "确定", 先在前端检查一遍, 再提交给服务器
+    document.querySelector('#password-submit').onclick = function() {
+        let oldPassword = oldInput.value;
+        let newPassword = newInput.value;
+        if (!oldPassword || !newPassword || !confirmInput.value) {
+            alert('请把旧密码、新密码和确认密码都填上!');
+            return;
+        }
+        if (newPassword.length < 6 || newPassword.length > 20) {
+            alert('新密码长度要在 6 到 20 位之间!');
+            return;
+        }
+        if (newPassword != confirmInput.value) {
+            alert('两次输入的新密码不一致!');
+            return;
+        }
+        if (newPassword == oldPassword) {
+            alert('新密码不能和旧密码相同!');
+            return;
+        }
+        $.ajax({
+            url: 'changePassword',
+            type: 'post',
+            data: {
+                oldPassword: oldPassword,
+                newPassword: newPassword
+            },
+            success: function(body) {
+                if (body && body.ok) {
+                    // 修改成功后服务器已经让登录失效, 回到登录页用新密码重新登录
+                    alert('密码已修改, 请用新密码重新登录!');
+                    websocket.close();
+                    location.assign('login.html');
+                } else {
+                    alert('修改失败: ' + (body && body.reason ? body.reason : '未知原因'));
+                }
+            },
+            error: function() {
+                alert('修改失败: 无法连接服务器!');
+            }
+        });
+    }
+}
+
+initChangePassword();

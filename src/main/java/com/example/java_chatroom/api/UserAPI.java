@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
+import java.util.Map;
 
 @RestController
 public class UserAPI {
@@ -74,6 +76,43 @@ public class UserAPI {
         }
         user.setPassword("");
         return user;
+    }
+
+    // 修改密码: 必须已经登录, 并且旧密码正确.
+    // 成功后让当前登录失效, 用户需要用新密码重新登录.
+    // 返回 {"ok": true} 或者 {"ok": false, "reason": "失败原因"}
+    @PostMapping("/changePassword")
+    @ResponseBody
+    public Object changePassword(String oldPassword, String newPassword, HttpServletRequest req) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("ok", false);
+        // 1. 先确认用户已经登录
+        HttpSession session = req.getSession(false);
+        User loginUser = session == null ? null : (User) session.getAttribute("user");
+        if (loginUser == null) {
+            result.put("reason", "当前用户未登录");
+            return result;
+        }
+        // 2. 校验新密码. 数据库里 password 字段最长 20 位.
+        if (newPassword == null || newPassword.length() < 6 || newPassword.length() > 20) {
+            result.put("reason", "新密码长度要在 6 到 20 位之间");
+            return result;
+        }
+        // 3. 校验旧密码. 会话里保存的 user 对象在登录时已经把密码清空了, 所以要回数据库里查.
+        User user = userMapper.selectByName(loginUser.getUsername());
+        if (user == null || !user.getPassword().equals(oldPassword)) {
+            result.put("reason", "旧密码错误");
+            return result;
+        }
+        if (newPassword.equals(oldPassword)) {
+            result.put("reason", "新密码不能和旧密码相同");
+            return result;
+        }
+        // 4. 修改密码, 并让当前登录失效
+        userMapper.updatePassword(user.getUserId(), newPassword);
+        session.invalidate();
+        result.put("ok", true);
+        return result;
     }
 }
 
